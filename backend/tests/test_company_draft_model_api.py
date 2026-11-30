@@ -50,7 +50,7 @@ def test_model_setting_project_key_wins_and_is_not_echoed(
     project, editor = _seed_project(db, project_factory, user_factory, member_factory, "dm-project")
     monkeypatch.setattr(company_draft, "read_credential_env", lambda _ref: "sk-env-1234567890")
 
-    secret = "sk-test-placeholder"
+    secret = "sk-test-placeholder-0123456789abcdef"
     resp = client.put(
         f"/api/v1/projects/{project.id}/company-profile/draft-model",
         headers=_auth(editor),
