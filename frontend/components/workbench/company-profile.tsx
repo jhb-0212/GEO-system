@@ -603,7 +603,7 @@ export function CompanyProfileWorkspace({
 
           {modelOpen && (
             <div className="company-draft-model-form">
-              <div className="company-draft-model-field is-wide">
+              <div className="company-draft-model-field">
                 <span className="company-draft-model-label">模型地址</span>
                 <input
                   className="text-input"
@@ -611,36 +611,39 @@ export function CompanyProfileWorkspace({
                   placeholder="https://api.deepseek.com"
                   onChange={(event) => setModelForm((current) => ({ ...current, base_url: event.target.value }))}
                 />
+                <span className="company-draft-model-hint">OpenAI 兼容地址，自动补 /chat/completions</span>
               </div>
-              <div className="company-draft-model-row">
-                <div className="company-draft-model-field">
-                  <span className="company-draft-model-label">模型名</span>
-                  <input
-                    className="text-input"
-                    value={modelForm.model}
-                    placeholder="deepseek-chat"
-                    onChange={(event) => setModelForm((current) => ({ ...current, model: event.target.value }))}
-                  />
-                </div>
-                <div className="company-draft-model-field is-grow">
-                  <span className="company-draft-model-label">
-                    API Key
-                    <em className={draftModel?.has_secret ? "is-ok" : "is-warn"}>
-                      {draftModel?.has_secret ? "已保存 · 留空不改" : "未保存"}
-                    </em>
-                  </span>
-                  <input
-                    className="text-input"
-                    type="password"
-                    autoComplete="off"
-                    value={modelForm.api_key}
-                    placeholder={draftModel?.has_secret ? "sk-••••••••（留空保持不变）" : "sk-…"}
-                    onChange={(event) => setModelForm((current) => ({ ...current, api_key: event.target.value }))}
-                  />
-                </div>
+              <div className="company-draft-model-field">
+                <span className="company-draft-model-label">模型名</span>
+                <input
+                  className="text-input"
+                  value={modelForm.model}
+                  placeholder="deepseek-chat"
+                  onChange={(event) => setModelForm((current) => ({ ...current, model: event.target.value }))}
+                />
+                <span className="company-draft-model-hint">填接口要求的名字，写错会 400</span>
+              </div>
+              <div className="company-draft-model-field">
+                <span className="company-draft-model-label">
+                  API Key
+                  <em className={draftModel?.has_secret ? "is-ok" : "is-warn"}>
+                    {draftModel?.has_secret ? "已保存" : "未保存"}
+                  </em>
+                </span>
+                <input
+                  className="text-input"
+                  type="password"
+                  autoComplete="off"
+                  value={modelForm.api_key}
+                  placeholder={draftModel?.has_secret ? "留空保持不变" : "sk-…"}
+                  onChange={(event) => setModelForm((current) => ({ ...current, api_key: event.target.value }))}
+                />
+                <span className="company-draft-model-hint">
+                  加密落库，接口只回显指纹{draftModel?.has_secret ? "；留空即沿用已存的 Key" : ""}
+                </span>
               </div>
               <div className="company-draft-model-foot">
-                <small>Key 加密落库，接口只回显指纹；保存即生效，不需要重启后端。</small>
+                <small>保存即生效，不需要重启后端。</small>
                 <div className="company-draft-model-actions">
                   {draftModel?.has_secret && (
                     <Button icon="close" variant="quiet" disabled={modelSaving} onClick={() => void clearDraftModelKey()}>
